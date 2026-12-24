@@ -1,0 +1,222 @@
+{
+  "research_date": "2026-12-24",
+  "note": "Inventory is an initial research snapshot, not proof of complete coverage or authorization to redistribute.",
+  "regions": [
+    {
+      "name": "Abruzzo",
+      "status": "to_census",
+      "modes": [
+        "bus",
+        "regional_rail"
+      ],
+      "realtime": "unverified"
+    },
+    {
+      "name": "Basilicata",
+      "status": "to_census",
+      "modes": [
+        "bus",
+        "regional_rail"
+      ],
+      "realtime": "unverified"
+    },
+    {
+      "name": "Calabria",
+      "status": "feed_found",
+      "modes": [
+        "bus"
+      ],
+      "static": "GTFS regional catalogue; validate current archive",
+      "realtime": "unverified",
+      "url": "https://www.dati.gov.it/node/view-dataset/dataset?id=026ab3aa-8646-45f6-afcd-8948e12ed536"
+    },
+    {
+      "name": "Campania",
+      "status": "documented_system_access_to_verify",
+      "modes": [
+        "bus",
+        "rail",
+        "ferry"
+      ],
+      "realtime": "regional monitoring described; public endpoint to verify",
+      "url": "https://prfesr2127.regione.campania.it/wp-content/uploads/2025/12/Aggiornamento_PDMR_21-27.pdf"
+    },
+    {
+      "name": "Emilia-Romagna",
+      "status": "to_census",
+      "modes": [
+        "bus",
+        "rail",
+        "tram"
+      ],
+      "realtime": "unverified"
+    },
+    {
+      "name": "Friuli-Venezia Giulia",
+      "status": "to_census",
+      "modes": [
+        "bus",
+        "rail"
+      ],
+      "realtime": "unverified"
+    },
+    {
+      "name": "Lazio",
+      "status": "documentary_lead",
+      "modes": [
+        "bus",
+        "metro",
+        "rail"
+      ],
+      "realtime": "GTFS-RT described in document; endpoint to verify",
+      "url": "https://www.regione.lazio.it/sites/default/files/2022-12/Trasporti-relazione-affidamento-tpl-allegati.pdf"
+    },
+    {
+      "name": "Liguria",
+      "status": "feed_found",
+      "modes": [
+        "bus",
+        "local_transit"
+      ],
+      "static": "GTFS/NeTEx via regional RAP/NAP",
+      "realtime": "irregular/static datasets; realtime not verified",
+      "url": "https://dati.regione.liguria.it/dataset/ds-642"
+    },
+    {
+      "name": "Lombardia",
+      "status": "api_and_feeds_found",
+      "modes": [
+        "bus",
+        "rail",
+        "metro",
+        "tram"
+      ],
+      "realtime": "Trenord GTFS-RT; ATM status API; access terms to verify",
+      "url": "https://www.e015.regione.lombardia.it/site/api-detail?id=13"
+    },
+    {
+      "name": "Marche",
+      "status": "feed_found_license_restricted",
+      "modes": [
+        "bus",
+        "regional_rail"
+      ],
+      "static": "GTFS-CSV, semiannual",
+      "realtime": "unverified",
+      "license": "CC BY-NC-ND 3.0 Italia; redistribution/commercial use must be assessed",
+      "url": "https://www.regione.marche.it/Regione-Utile/Trasporti/Trasporto-pubblico-locale"
+    },
+    {
+      "name": "Molise",
+      "status": "to_census",
+      "modes": [
+        "bus",
+        "regional_rail"
+      ],
+      "realtime": "unverified"
+    },
+    {
+      "name": "Piemonte",
+      "status": "partial_feed_found",
+      "modes": [
+        "bus",
+        "rail",
+        "urban_transit"
+      ],
+      "static": "regional bus GTFS excludes Turin urban service and some minor contracts",
+      "realtime": "unverified",
+      "url": "https://www.dati.gov.it/node/view-dataset/dataset?id=b8de43d9-60f1-4f81-bfa2-ba63eec0b0ec"
+    },
+    {
+      "name": "Puglia",
+      "status": "regional_platform_and_local_feeds_found",
+      "modes": [
+        "bus",
+        "rail"
+      ],
+      "realtime": "AMTAB GTFS-RT; regional integrated platform access to verify",
+      "url": "https://odlab.regione.puglia.it/piattaforma-integrata-dei-dati-di-mobilit%C3%A01"
+    },
+    {
+      "name": "Sardegna",
+      "status": "multiple_feeds_and_portal_found",
+      "modes": [
+        "bus",
+        "rail",
+        "ferry",
+        "air"
+      ],
+      "realtime": "portal states real-time services; API/reuse terms to verify",
+      "url": "https://www.sardegnamobilita.it/dataset"
+    },
+    {
+      "name": "Sicilia",
+      "status": "to_census",
+      "modes": [
+        "bus",
+        "rail",
+        "tram",
+        "ferry"
+      ],
+      "realtime": "unverified"
+    },
+    {
+      "name": "Toscana",
+      "status": "multi_feed_found",
+      "modes": [
+        "bus",
+        "rail",
+        "tram",
+        "ferry"
+      ],
+      "static": "62 GTFS resources described",
+      "realtime": "not verified from static dataset",
+      "url": "https://www.dati.toscana.it/it/dataset/rt-oraritb"
+    },
+    {
+      "name": "Trentino-Alto Adige",
+      "status": "partial_feed_found",
+      "modes": [
+        "bus",
+        "rail"
+      ],
+      "static": "Trentino urban/extraurban GTFS CC BY 4.0; Bolzano separate census needed",
+      "realtime": "unverified",
+      "url": "https://dati.trentino.it/it/dataset/trasporti-pubblici-del-trentino-formato-gtfs"
+    },
+    {
+      "name": "Umbria",
+      "status": "to_census",
+      "modes": [
+        "bus",
+        "regional_rail"
+      ],
+      "realtime": "unverified"
+    },
+    {
+      "name": "Valle d'Aosta",
+      "status": "to_census",
+      "modes": [
+        "bus",
+        "rail"
+      ],
+      "realtime": "unverified"
+    },
+    {
+      "name": "Veneto",
+      "status": "to_census",
+      "modes": [
+        "bus",
+        "tram",
+        "rail",
+        "waterbus"
+      ],
+      "realtime": "unverified"
+    }
+  ],
+  "national_discovery": {
+    "name": "CCISS National Access Point multimodal",
+    "url": "https://www.cciss.it/web/cciss/servizi-di-informazione-sulla-mobilita-multimodale",
+    "coverage_description": "Static bus and rail information divided by region, plus maritime routes; not a universal real-time feed."
+  }
+}
