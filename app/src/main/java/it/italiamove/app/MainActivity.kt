@@ -30,6 +30,9 @@ import androidx.compose.ui.platform.LocalContext
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.CancellationException
 
 private val Ink = Color(0xFF07152B)
 private val Blue = Color(0xFF1677FF)
@@ -54,6 +57,11 @@ fun ItaliaMoveApp() {
     var timeLabel by remember { mutableStateOf("Adesso") }
     var tab by remember { mutableStateOf("Home") }
     val context = LocalContext.current
+    var fromPlace by remember { mutableStateOf<Place?>(null) }
+    var toPlace by remember { mutableStateOf<Place?>(null) }
+    var trips by remember { mutableStateOf(emptyList<Trip>()) }
+    var loading by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     val calendar = remember { Calendar.getInstance() }
 
     MaterialTheme(colorScheme = darkColorScheme(
@@ -138,15 +146,17 @@ fun ItaliaMoveApp() {
                                     Text("FASTEST", color = Blue, fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
                                 }
                             }
-                            PlaceField("PARTENZA", from, { from = it }, "La mia posizione", Icons.Default.MyLocation, Blue)
+                            PlaceField("PARTENZA", from, { from = it; fromPlace = null; trips = emptyList() }, "Da dove parti?", Icons.Default.MyLocation, Blue)
+                            Suggestions(from, fromPlace) { fromPlace = it; from = it.label }
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                                 IconButton(
-                                    onClick = { val old = from; from = to; to = old },
+                                    onClick = { val old = from; from = to; to = old; val p = fromPlace; fromPlace = toPlace; toPlace = p; trips = emptyList() },
                                     modifier = Modifier.offset(y = (-7).dp).size(39.dp)
                                         .clip(CircleShape).background(Blue)
                                 ) { Icon(Icons.Default.SwapVert, "Inverti località", tint = Color.White) }
                             }
-                            PlaceField("DESTINAZIONE", to, { to = it }, "Dove vuoi arrivare?", Icons.Default.Place, Color(0xFFEF476F))
+                            PlaceField("DESTINAZIONE", to, { to = it; toPlace = null; trips = emptyList() }, "Dove vuoi arrivare?", Icons.Default.Place, Color(0xFFEF476F))
+                            Suggestions(to, toPlace) { toPlace = it; to = it.label }
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 DateTile(Icons.Default.CalendarMonth, dateLabel, Modifier.weight(1f)) {
                                     DatePickerDialog(context, { _, y, m, d ->
@@ -156,17 +166,39 @@ fun ItaliaMoveApp() {
                                 }
                                 DateTile(Icons.Default.Schedule, timeLabel, Modifier.weight(1f)) {
                                     TimePickerDialog(context, { _, h, m ->
+                                        calendar.set(Calendar.HOUR_OF_DAY, h)
+                                        calendar.set(Calendar.MINUTE, m)
                                         timeLabel = String.format(Locale.ITALIAN, "%02d:%02d", h, m)
                                     }, calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), true).show()
                                 }
                             }
                             Button(
+                                enabled = !loading,
                                 onClick = {
-                                    message = when {
-                                        from.isBlank() || to.isBlank() -> "Inserisci partenza e destinazione."
-                                        from.trim().equals(to.trim(), true) -> "Le due località devono essere diverse."
-                                        modes.isEmpty() -> "Seleziona almeno un mezzo."
-                                        else -> "Ricerca dimostrativa: il motore itinerari e i dati ufficiali non sono ancora collegati. Non mostriamo percorsi inventati."
+                                    val a = fromPlace
+                                    val b = toPlace
+                                    trips = emptyList()
+                                    if (a == null || b == null) message = "Scegli partenza e destinazione tra i suggerimenti."
+                                    else if (modes.isEmpty()) message = "Seleziona almeno un mezzo."
+                                    else {
+                                        loading = true
+                                        message = "Cerco i collegamenti…"
+                                        val time = if (dateLabel == "Oggi" && timeLabel == "Adesso") null else calendar.time
+                                        scope.launch {
+                                            try {
+                                                val found = planTrips(a, b, modes, time)
+                                                if (a == fromPlace && b == toPlace) {
+                                                    trips = found
+                                                    message = if (found.isEmpty()) "Nessun collegamento trovato." else "Dati: Transitous (transitous.org/sources) e © OpenStreetMap."
+                                                } else message = ""
+                                            } catch (e: CancellationException) {
+                                                throw e
+                                            } catch (e: Exception) {
+                                                message = "Ricerca non riuscita: ${e.message}"
+                                            } finally {
+                                                loading = false
+                                            }
+                                        }
                                     }
                                 },
                                 modifier = Modifier.fillMaxWidth().height(55.dp),
@@ -181,6 +213,18 @@ fun ItaliaMoveApp() {
                             }
                         }
                     }
+
+                    if (message.isNotBlank()) {
+                        Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF142D4B)), shape = RoundedCornerShape(15.dp)) {
+                            Row(Modifier.padding(13.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Default.Info, null, tint = Cyan)
+                                Spacer(Modifier.width(9.dp))
+                                Text(message, color = Color.White, fontSize = 12.sp)
+                            }
+                        }
+                    }
+
+                    trips.forEach { TripCard(it) }
 
                     Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                         Text("Scegli i mezzi", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold)
@@ -211,16 +255,6 @@ fun ItaliaMoveApp() {
                     }
 
                     MapCard()
-
-                    if (message.isNotBlank()) {
-                        Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF142D4B)), shape = RoundedCornerShape(15.dp)) {
-                            Row(Modifier.padding(13.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Default.Info, null, tint = Cyan)
-                                Spacer(Modifier.width(9.dp))
-                                Text(message, color = Color.White, fontSize = 12.sp)
-                            }
-                        }
-                    }
 
                     Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF10243F)), shape = RoundedCornerShape(18.dp)) {
                         Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
@@ -342,6 +376,47 @@ private fun Feature(icon: androidx.compose.ui.graphics.vector.ImageVector, title
         Column {
             Text(title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             Text(detail, color = Color(0xFF91A6C1), fontSize = 10.sp)
+        }
+    }
+}
+
+@Composable
+private fun Suggestions(text: String, chosen: Place?, onPick: (Place) -> Unit) {
+    var list by remember { mutableStateOf(emptyList<Place>()) }
+    var error by remember { mutableStateOf("") }
+    LaunchedEffect(text, chosen) {
+        list = emptyList()
+        error = ""
+        if (chosen == null && text.length >= 3) {
+            delay(500)
+            try {
+                list = searchPlaces(text)
+                if (list.isEmpty()) error = "Nessun luogo trovato. Aggiungi la città."
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                error = "Suggerimenti non disponibili: ${e.message}"
+            }
+        }
+    }
+    if (error.isNotEmpty()) Text(error, color = Ink, fontSize = 12.sp)
+    list.forEach { p ->
+        Text(p.label, color = Ink, fontSize = 14.sp, modifier = Modifier.fillMaxWidth().clickable { onPick(p) }.padding(10.dp))
+    }
+}
+
+@Composable
+private fun TripCard(trip: Trip) {
+    Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF10243F)), shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(trip.summary, color = Cyan, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            trip.legs.forEach { leg ->
+                Column {
+                    Text(leg.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(leg.detail, color = Color(0xFFB8CBE0), fontSize = 12.sp)
+                    if (leg.warning.isNotBlank()) Text(leg.warning, color = Color(0xFFFFB4AB), fontSize = 11.sp)
+                }
+            }
         }
     }
 }
