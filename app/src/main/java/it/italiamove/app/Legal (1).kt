@@ -51,10 +51,11 @@ $EMAIL"""
 
 private const val PRIVACY = """Ultimo aggiornamento: 27 dicembre 2026
 
-Titolare: il gestore di ITALIA MOVE, contattabile a $EMAIL.
+NON RACCOGLIAMO I TUOI DATI.
+Il gestore di ITALIA MOVE non raccoglie, non conserva su propri server e non vende dati personali. Contatto: $EMAIL.
 
 1. Cosa non facciamo
-Nessun account, pubblicità o strumento di analisi. Non vendiamo dati e non abbiamo un nostro server che li raccolga.
+Nessun account, pubblicità o strumento di analisi. Non abbiamo un server che riceva i tuoi dati.
 
 2. Dati sul telefono
 Ricerche recenti, tratte preferite, giorno/notte e accettazione dei termini. Restano finché cancelli i dati dell'app o la disinstalli. Il backup di Android, se attivo, può includerli.
@@ -65,8 +66,8 @@ Solo se dai il permesso. Serve per mostrarti sulla mappa, cercare vicino a te e 
 4. Servizi di terzi
 Per rispondere, l'app invia: a Transitous testi cercati, coordinate di partenza e arrivo e zona di mappa; a OpenFreeMap la zona visualizzata; a jsDelivr la richiesta della libreria della mappa; a ViaggiaTreno il numero del treno tracciato. Tutti ricevono il tuo indirizzo IP e applicano le proprie regole.
 
-5. Base e diritti
-I dati sono trattati per fornire le funzioni che chiedi e, per la posizione, con il tuo permesso. Puoi chiedere accesso, rettifica, cancellazione, limitazione o opposizione scrivendo a $EMAIL, e presentare reclamo al Garante per la protezione dei dati personali.
+5. I tuoi diritti
+Il gestore non possiede tuoi dati raccolti tramite l'app. Puoi cancellare quelli salvati sul telefono dalle impostazioni. Per i dati ricevuti dai servizi di terzi puoi rivolgerti a loro; per domande scrivi a $EMAIL. Resta il diritto di reclamo al Garante per la protezione dei dati personali.
 
 6. Minori
 L'app non è rivolta ai minori di 14 anni."""
