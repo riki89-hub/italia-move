@@ -24,6 +24,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Logo
+        run: |
+          mkdir -p app/src/main/res/drawable-nodpi
+          cp logo.png app/src/main/res/drawable-nodpi/logo.png
+
       - name: Clean and build APK
         run: |
           gradle --stop || true
@@ -46,10 +51,11 @@ jobs:
             exit 1
           }
           echo "Verifica superata: APK 0.2.0."
+          cp "$APK" "ITALIA MOVE.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: italia-move-debug-apk-v0.2.0
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: ITALIA MOVE
+          path: ITALIA MOVE.apk
           if-no-files-found: error
